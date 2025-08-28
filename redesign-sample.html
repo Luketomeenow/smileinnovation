@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smile Innovation - Modern Dental Care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #387dff;
+            --primary-dark: #1e6dff;
+            --secondary: #6cd1f6;
+            --accent: #ff6b6b;
+            --success: #10b981;
+            --text-dark: #1a1a1a;
+            --text-light: #5a5a5a;
+            --bg-light: #f7faff;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+
+
+
+
+        /* Card Navigation - ReactBits Style */
+        .card-nav-container {
+            position: fixed;
+            top: 2em;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 900px;
+            z-index: 99;
+            box-sizing: border-box;
+        }
+
+        .card-nav {
+            display: block;
+            height: 70px;
+            padding: 0;
+            background-color: white;
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            will-change: height;
+            transition: height 0.4s ease;
+        }
+
+        .card-nav-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            z-index: 2;
+        }
+
+        .hamburger-menu {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger-menu:hover .hamburger-line {
+            opacity: 0.75;
+        }
+
+        .hamburger-line {
+            width: 30px;
+            height: 2px;
+            background-color: currentColor;
+            transition: transform 0.25s ease, opacity 0.2s ease, margin 0.3s ease;
+            transform-origin: 50% 50%;
+        }
+
+        .hamburger-menu.open .hamburger-line:first-child {
+            transform: translateY(4px) rotate(45deg);
+        }
+
+        .hamburger-menu.open .hamburger-line:last-child {
+            transform: translateY(-4px) rotate(-45deg);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo-container .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--secondary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            margin-right: 12px;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .card-nav-cta-button {
+            background-color: #111;
+            color: white;
+            border: none;
+            border-radius: calc(0.75rem - 0.35rem);
+            padding: 0 1rem;
+            height: 100%;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .card-nav-cta-button:hover {
+            background-color: #333;
+        }
+
+        .card-nav-content {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 70px;
+            bottom: 0;
+            padding: 0.75rem;
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card-nav.open .card-nav-content {
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .nav-card {
+            height: 100%;
+            flex: 1 1 0;
+            min-width: 0;
+            border-radius: calc(0.75rem - 0.2rem);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 12px 16px;
+            gap: 8px;
+            user-select: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .card-nav.open .nav-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-nav.open .nav-card:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .card-nav.open .nav-card:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .card-nav.open .nav-card:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .about-card {
+            background: #0D0716;
+            color: white;
+        }
+
+        .services-card {
+            background: #170D27;
+            color: white;
+        }
+
+        .contact-card {
+            background: #271E37;
+            color: white;
+        }
+
+        .nav-card-label {
+            font-weight: 400;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-card-links {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-card-link {
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: opacity 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-card-link:hover {
+            opacity: 0.75;
+        }
+
+        .nav-card-link-icon {
+            font-size: 14px;
+        }
+
+        .cta-button {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-light) 0%, rgba(255, 255, 255, 0.9) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(56, 125, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(108, 209, 246, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero background pattern */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(56, 125, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(108, 209, 246, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(56, 125, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(108, 209, 246, 0.05) 0%, transparent 50%);
+        }
+
+
+
+        .hero-text {
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0.02em;
+            word-spacing: 0.05em;
+        }
+
+        /* Split Text Animation - ReactBits Style */
+        .split-text {
+            display: inline-block;
+        }
+
+        .split-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: splitTextReveal 0.8s ease forwards;
+        }
+
+        @keyframes splitTextReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            max-width: 540px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 16px 32px;
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .stat-item .stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .stat-item .number {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            height: 600px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: all 0.3s ease;
+        }
+
+        .hero-image-container:hover {
+            transform: perspective(1000px) rotateY(-3deg) rotateX(3deg) scale(1.02);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .floating-element {
+            background: white;
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+            min-width: 120px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            animation-delay: 4s;
+        }
+
+        .floating-element-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin: 0 auto 0.5rem;
+            font-size: 18px;
+        }
+
+        .floating-element h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+
+        .floating-element p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Decorative elements for hero */
+        .hero-decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(56, 125, 255, 0.1), rgba(108, 209, 246, 0.1));
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 1;
+        }
+
+        .hero-decoration:nth-child(1) {
+            top: 10%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-decoration:nth-child(2) {
+            bottom: 20%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite reverse;
+            animation-delay: 2s;
+        }
+
+
+
+        /* Chat and social section */
+        .hero-bottom {
+            position: absolute;
+            bottom: 60px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .social-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            pointer-events: auto;
+        }
+
+        .social-section h4 {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .social-qr {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .qr-code {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            min-width: 30px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-button {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 18px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-button:hover {
+            transform: translateY(-2px);
+        }
+
+
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+            border: 1px solid var(--border);
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: -30px;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            bottom: 20%;
+            right: -30px;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            top: 50%;
+            right: -40px;
+            transform: translateY(-50%);
+            animation-delay: 4s;
+        }
+
+        .floating-element-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .floating-element h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .floating-element p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+
+        .service-link:hover {
+            gap: 12px;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--gradient-primary);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .stat-item p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--bg-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .cta-content p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.7;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Split Text Animation */
+        .split-text {
+            overflow: hidden;
+        }
+
+        .split-text span {
+            display: inline-block;
+            animation: splitText 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        .split-text span:nth-child(1) { animation-delay: 0.1s; }
+        .split-text span:nth-child(2) { animation-delay: 0.2s; }
+        .split-text span:nth-child(3) { animation-delay: 0.3s; }
+        .split-text span:nth-child(4) { animation-delay: 0.4s; }
+        .split-text span:nth-child(5) { animation-delay: 0.5s; }
+        .split-text span:nth-child(6) { animation-delay: 0.6s; }
+        .split-text span:nth-child(7) { animation-delay: 0.7s; }
+        .split-text span:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes splitText {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Shiny Text Effect */
+        .shiny-text {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shiny-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shiny 3s ease-in-out infinite;
+        }
+
+        @keyframes shiny {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* Logo Loop Animation */
+        .logo-loop {
+            animation: logoLoop 4s ease-in-out infinite;
+        }
+
+        @keyframes logoLoop {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            50% { transform: scale(1) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(-5deg); }
+        }
+
+        /* Card Navigation */
+        .card-nav {
+            background: white;
+            border-radius: 25px;
+            padding: 20px 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 0;
+            align-items: center;
+            position: relative;
+        }
+
+        .card-nav .nav-link {
+            position: relative;
+            padding: 12px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            font-weight: 500;
+            text-decoration: none;
+            margin-right: 5px;
+        }
+
+        .card-nav .nav-link:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .card-nav .cta-button {
+            margin-left: 15px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .card-nav .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Chroma Grid for Careers */
+        .careers {
+            padding: 100px 0;
+            background: var(--bg-light);
+        }
+
+        .chroma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .career-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .career-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .career-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .career-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .career-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+        }
+
+        .career-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .career-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .career-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+
+        .career-link:hover {
+            gap: 12px;
+        }
+
+        /* Gradual Blur on Scroll */
+        .gradual-blur {
+            transition: filter 0.3s ease;
+        }
+
+        .gradual-blur.blurred {
+            filter: blur(2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-nav-container {
+                width: 90%;
+                top: 1.2em;
+            }
+
+            .card-nav-top {
+                padding: 0.5rem 1rem;
+                justify-content: space-between;
+            }
+
+            .hamburger-menu {
+                order: 2;
+            }
+
+            .logo-container {
+                position: static;
+                transform: none;
+                order: 1;
+            }
+
+            .card-nav-cta-button {
+                display: none;
+            }
+
+            .card-nav-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                padding: 0.5rem;
+                bottom: 0;
+                justify-content: flex-start;
+            }
+
+            .nav-card {
+                height: auto;
+                min-height: 60px;
+                flex: 1 1 auto;
+                max-height: none;
+            }
+
+            .nav-card-label {
+                font-size: 18px;
+            }
+
+            .nav-card-link {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .floating-element {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .hero-image-container {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .hero-image-container {
+                height: 300px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+
+
+                
+                <!-- Card Navigation Container -->
+                <div class="card-nav-container">
+                    <nav class="card-nav" id="cardNav">
+                        <div class="card-nav-top">
+                            <div class="hamburger-menu" id="hamburgerMenu" role="button" tabindex="0">
+                                <div class="hamburger-line"></div>
+                                <div class="hamburger-line"></div>
+                            </div>
+
+                            <div class="logo-container">
+                                <div class="logo-icon">
+                                    <i class="fas fa-tooth"></i>
+                                </div>
+                                <span class="brand-name">Smile Innovation</span>
+                            </div>
+
+                            <button type="button" class="card-nav-cta-button">
+                                Get Started
+                            </button>
+                        </div>
+
+                        <div class="card-nav-content" aria-hidden="true">
+                            <div class="nav-card about-card">
+                                <div class="nav-card-label">About</div>
+                                <div class="nav-card-links">
+                                    <a href="#company" class="nav-card-link">
+                                        <i class="fas fa-arrow-up-right nav-card-link-icon"></i>
+                                        Company
+                                    </a>
+                                    <a href="#careers" class="nav-card-link">
+                                        <i class="fas fa-arrow-up-right nav-card-link-icon"></i>
+                                        Careers
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="nav-card services-card">
+                                <div class="nav-card-label">Services</div>
+                                <div class="nav-card-links">
+                                    <a href="#general" class="nav-card-link">
+                                        <i class="fas fa-arrow-up-right nav-card-link-icon"></i>
+                                        General Dentistry
+                                    </a>
+                                    <a href="#cosmetic" class="nav-card-link">
+                                        <i class="fas fa-arrow-up-right nav-card-link-icon"></i>
+                                        Cosmetic Treatments
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="nav-card contact-card">
+                                <div class="nav-card-label">Contact</div>
+                                <div class="nav-card-links">
+                                    <a href="#email" class="nav-card-link">
+                                        <i class="fas fa-arrow-up-right nav-card-link-icon"></i>
+                                        Email
+                                    </a>
+                                    <a href="#phone" class="nav-card-link">
+                                        <i class="fas fa-arrow-up-right nav-card-link-icon"></i>
+                                        Phone
+                                    </a>
+                                    <a href="#location" class="nav-card-link">
+                                        <i class="fas fa-arrow-up-right nav-card-link-icon"></i>
+                                        Location
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-decoration"></div>
+        <div class="hero-decoration"></div>
+        <div class="container">
+            <div class="hero-text">
+                <h1 class="split-text">A Brighter Smile Begins Here in Tempe, AZ</h1>
+                <p class="shiny-text">Gentle, personalized care for your entire family — with modern technology and a smile-first approach.</p>
+                
+                <div class="hero-buttons">
+                    <a href="#book" class="btn-primary">Book Free Consultation</a>
+                    <a href="#virtual" class="btn-secondary">Virtual Consultation Available</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stars">★★★★★</span>
+                        <span>4.9 Stars on Google</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="number">400+</span>
+                        <span>Happy Patients</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <img src="assets/smiling-happy-asian-girl-standing-pajamas-looking-camera-upbeat-female-student-arrange-sleepover-fun-night-with-girlfriends-having-fun-girl-having-fun-slumber-party.jpg" alt="Friendly Dental Professional" class="hero-image">
+                    
+                    <div class="floating-elements">
+                        <div class="floating-element">
+                            <div class="floating-element-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>5-Star Rated</h4>
+                            <p>Patient Satisfaction</p>
+                        </div>
+                        
+                        <div class="floating-element">
+                            <div class="floating-element-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4>Same Day</h4>
+                            <p>Emergency Care</p>
+                        </div>
+                        
+                        <div class="floating-element">
+                            <div class="floating-element-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h4>15+ Years</h4>
+                            <p>Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-bottom">
+                <div class="social-section">
+                    <h4>Connect with us</h4>
+                    <div class="social-qr">
+                        <div class="qr-code">FB</div>
+                        <div class="qr-code">IG</div>
+                    </div>
+                </div>
+                
+                <a href="#chat" class="chat-button">
+                    <span>👋</span>
+                    <span>Chat with us</span>
+                    <i class="fas fa-comment"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Dental Services at Smile Innovation</h2>
+                <p class="section-subtitle">We're your go-to for general dentistry, cosmetic treatments, and restorative care with a modern, friendly approach.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>First Visit</h3>
+                    <p>Easy check-in, short waits, and beautiful, comfy surroundings. Come experience the Smile Innovation difference.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-align-left"></i>
+                    </div>
+                    <h3>Invisalign</h3>
+                    <p>Faster. Smarter. More affordable with better results. Thousands of satisfied smiles transformed.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3>Emergency Exam</h3>
+                    <p>Same-day care from a team of friendly experts. Book online instantly with appointments available every day.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3>Teeth Whitening</h3>
+                    <p>A brighter smile in 90 minutes? It's easier and more affordable than you think with our advanced technology.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Fillings</h3>
+                    <p>Gentle, modern cavity treatment with natural-looking fillings. No judgment, no metal, just beautiful results.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Advanced Technology</h3>
+                    <p>State-of-the-art equipment and digital imaging for accurate diagnosis and precise treatment planning.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>15+</h3>
+                    <p>Years of Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10,000+</h3>
+                    <p>Happy Patients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Patient Satisfaction</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Emergency Care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section class="careers" id="careers">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Join Our Team</h2>
+                <p class="section-subtitle">Be part of a team that's revolutionizing dental care with innovation and compassion.</p>
+            </div>
+            
+            <div class="chroma-grid">
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dentist</h3>
+                    <p>Join our team of innovative dentists and help transform smiles with cutting-edge technology.</p>
+                    <a href="#" class="career-link">Apply Now</a>
+                </div>
+                
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-user-nurse"></i>
+                    </div>
+                    <h3>Dental Hygienist</h3>
+                    <p>Help patients maintain optimal oral health with our advanced preventive care techniques.</p>
+                    <a href="#" class="career-link">Apply Now</a>
+                </div>
+                
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Dental Assistant</h3>
+                    <p>Support our dental team with state-of-the-art equipment and patient care excellence.</p>
+                    <a href="#" class="career-link">Apply Now</a>
+                </div>
+                
+                <div class="career-card">
+                    <div class="career-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Front Office</h3>
+                    <p>Create exceptional patient experiences from the first point of contact.</p>
+                    <a href="#" class="career-link">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Experience the Difference?</h2>
+                <p>Join thousands of satisfied patients who have already experienced the Smile Innovation difference. Book your consultation today.</p>
+                <a href="#book" class="btn-primary">Schedule Your Visit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Smile Innovation</h4>
+                    <p>Redefining what it means to go to the dentist with high-quality care in a friendly, judgment-free environment.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <p><a href="#services">General Dentistry</a></p>
+                    <p><a href="#services">Cosmetic Treatments</a></p>
+                    <p><a href="#services">Restorative Care</a></p>
+                    <p><a href="#careers">Careers</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 Innovation District, Tech City</p>
+                    <p>📞 (555) INNOVATE</p>
+                    <p>✉️ hello@smileinnovation.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <p>Mon-Fri: 8:00 AM - 6:00 PM</p>
+                    <p>Saturday: 9:00 AM - 3:00 PM</p>
+                    <p>Sunday: Emergency Only</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smile Innovation. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 1px 0 rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Add hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Split text animation
+        function splitText(element) {
+            const text = element.textContent;
+            const words = text.split(' ');
+            element.innerHTML = '';
+            
+            words.forEach((word, index) => {
+                const span = document.createElement('span');
+                if (word === 'Different' || word === 'by' || word === 'Design') {
+                    span.className = 'highlight';
+                }
+                span.textContent = word + ' ';
+                span.style.animationDelay = `${index * 0.1}s`;
+                element.appendChild(span);
+            });
+        }
+
+
+
+        // Gradual blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const elements = document.querySelectorAll('.service-card, .career-card');
+            
+            elements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                const elementTop = rect.top + scrolled;
+                const elementBottom = elementTop + rect.height;
+                const viewportTop = scrolled;
+                const viewportBottom = scrolled + window.innerHeight;
+                
+                if (elementTop < viewportBottom && elementBottom > viewportTop) {
+                    element.classList.remove('blurred');
+                } else {
+                    element.classList.add('blurred');
+                }
+            });
+        });
+
+        // Add gradual-blur class to elements
+        document.querySelectorAll('.service-card, .career-card').forEach(card => {
+            card.classList.add('gradual-blur');
+        });
+
+        // Split Text Animation Function
+        function splitText(element) {
+            const text = element.textContent;
+            const words = text.split(' ');
+            element.innerHTML = '';
+            
+            words.forEach((word, index) => {
+                if (word.trim() !== '') {
+                    const span = document.createElement('span');
+                    span.textContent = word;
+                    span.style.animationDelay = `${index * 0.1}s`;
+                    element.appendChild(span);
+                    
+                    // Add space after each word (except the last one)
+                    if (index < words.length - 1) {
+                        element.appendChild(document.createTextNode(' '));
+                    }
+                }
+            });
+        }
+
+        // Apply split text animation to hero title
+        const heroTitle = document.querySelector('.split-text');
+        if (heroTitle) {
+            splitText(heroTitle);
+        }
+
+        // Card Navigation Functionality
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const cardNav = document.getElementById('cardNav');
+        let isExpanded = false;
+
+        hamburgerMenu.addEventListener('click', () => {
+            isExpanded = !isExpanded;
+            
+            if (isExpanded) {
+                cardNav.classList.add('open');
+                hamburgerMenu.classList.add('open');
+                cardNav.style.height = '300px';
+            } else {
+                cardNav.classList.remove('open');
+                hamburgerMenu.classList.remove('open');
+                cardNav.style.height = '70px';
+            }
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!cardNav.contains(e.target) && !hamburgerMenu.contains(e.target)) {
+                if (isExpanded) {
+                    cardNav.classList.remove('open');
+                    hamburgerMenu.classList.remove('open');
+                    cardNav.style.height = '70px';
+                    isExpanded = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
